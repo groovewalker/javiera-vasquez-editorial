@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Javiera Vásquez — Psicóloga Clínica · Santiago</title>
+  <meta name="description" content="Psicología clínica con enfoque integrativo. Trabajo psicodinámico, neuropsicología y arte como herramienta terapéutica. Santiago, Chile." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=Jost:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --cream:           #F5EDE0;
+      --warm-white:      #F6FAF7;
+      --pale-surface:    #EEF3EE;
+      --forest:          #1C2E26;
+      --forest-mid:      #2D4A3E;
+      --forest-light:    #3D6052;
+      --sage:            #6B9E85;
+      --sage-pale:       #C0D8CA;
+      --terracotta:      #A85232;
+      --terracotta-mid:  #C4714A;
+      --terracotta-pale: #EAC8B2;
+      --gold:            #B8912D;
+      --gold-pale:       #F0DFA8;
+      --text-1:          #18160E;
+      --text-2:          #46403A;
+      --text-3:          #8A7C72;
+      --border:          rgba(28, 46, 38, 0.10);
+      --border-dark:     rgba(28, 46, 38, 0.18);
+
+      --ff-display: 'Alegreya', Georgia, serif;
+      --ff-body:    'Jost', system-ui, sans-serif;
+
+      --max:    1280px;
+      --gutter: clamp(1.5rem, 5vw, 4.5rem);
+      --ease:   cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      font-family: var(--ff-body);
+      background: var(--warm-white);
+      color: var(--text-1);
+      line-height: 1.65;
+      overflow-x: hidden;
+      cursor: none;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    body.loaded { opacity: 1; }
+
+    a { color: inherit; text-decoration: none; cursor: none; }
+    img { display: block; max-width: 100%; }
+    button { font-family: var(--ff-body); cursor: none; border: none; background: none; }
+
+    /* ─── CUSTOM CURSOR ─── */
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--terracotta);
+      transition: transform 0.1s ease, opacity 0.2s ease;
+    }
+    .cursor-ring {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid var(--forest);
+      opacity: 0.35;
+      transition: transform 0.25s var(--ease), opacity 0.25s ease;
+    }
+    .cursor-ring.hovered { transform: translate(-50%, -50%) scale(1.45); opacity: 0.22; border-color: var(--terracotta); }
+    .cursor-dot.hovered  { transform: translate(-50%, -50%) scale(1.8); }
+
+    /* ─── GRAIN TEXTURE ─── */
+    .grain {
+      position: fixed;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      opacity: 0.025;
+      pointer-events: none;
+      z-index: 998;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation: grain-shift 8s steps(2) infinite;
+    }
+    @keyframes grain-shift {
+      0%   { transform: translate(0, 0); }
+      25%  { transform: translate(-2%, -1%); }
+      50%  { transform: translate(1%, 2%); }
+      75%  { transform: translate(-1%, 1%); }
+      100% { transform: translate(0, 0); }
+    }
+
+    /* ─── ANIMATED BG BLOBS ─── */
+    .hero-blobs { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(65px);
+    }
+    .blob-1 {
+      top: -5%; right: 5%; width: 55vw; height: 55vw;
+      background: radial-gradient(ellipse, rgba(192,216,202,0.42) 0%, transparent 70%);
+      animation: blob-float 14s ease-in-out infinite;
+    }
+    .blob-2 {
+      bottom: 10%; left: -5%; width: 35vw; height: 35vw;
+      background: radial-gradient(ellipse, rgba(234,200,178,0.38) 0%, transparent 70%);
+      animation: blob-float 18s ease-in-out infinite reverse;
+    }
+    .blob-3 {
+      top: 40%; right: 30%; width: 25vw; height: 25vw;
+      background: radial-gradient(ellipse, rgba(240,223,168,0.28) 0%, transparent 70%);
+      animation: blob-float 22s ease-in-out infinite 5s;
+    }
+    @keyframes blob-float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33%       { transform: translate(3%, 2%) scale(1.04); }
+      66%       { transform: translate(-2%, -3%) scale(0.97); }
+    }
+
+    /* ─── LAYOUT ─── */
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+    .section { padding: 7rem var(--gutter); }
+    .section-max { max-width: var(--max); margin: 0 auto; }
+    .bg-cream  { background: var(--pale-surface); }
+    .bg-forest { background: var(--forest); }
+
+    /* ─── HERO DARK WRAPPER ─── */
+    .hero-wrap { background: var(--forest); position: relative; }
+    .hero-wrap .hero-h1 { color: var(--cream); }
+    .hero-wrap .hero-h1 em { color: var(--sage-pale); }
+    .hero-wrap .hero-sub { color: var(--sage-pale); }
+    .hero-wrap .hero-body { color: rgba(192,216,202,0.72); }
+    .hero-wrap .btn-primary { background: var(--terracotta); }
+    .hero-wrap .btn-primary:hover { background: var(--terracotta-mid); box-shadow: 0 10px 30px rgba(168,82,50,0.35); }
+    #nav:not(.scrolled) .nav-links a:not(.btn-primary) { color: var(--cream); }
+    #nav:not(.scrolled) .nav-logo { color: var(--cream); }
+    #nav:not(.scrolled) .nav-toggle path { stroke: var(--cream); }
+
+    /* ─── TYPOGRAPHY ─── */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 1.25rem;
+    }
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 1.75rem;
+      height: 1px;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+    .eyebrow.sage  { color: var(--sage-pale); }
+    .eyebrow.no-line::before { display: none; }
+
+    .display {
+      font-family: var(--ff-display);
+      font-weight: 400;
+      line-height: 1.03;
+      letter-spacing: -0.015em;
+      color: var(--forest);
+    }
+    .display em { font-style: italic; font-weight: 300; color: var(--terracotta); }
+    .display.light     { color: var(--cream); }
+    .display.light em  { color: var(--sage-pale); }
+
+    .display-xl { font-size: clamp(3.75rem, 7.5vw, 6.5rem); }
+    .display-lg { font-size: clamp(2.5rem, 4.5vw, 4rem); }
+    .display-md { font-size: clamp(1.75rem, 3vw, 2.75rem); }
+
+    /* ─── BUTTONS ─── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 2.25rem;
+      border-radius: 100px;
+      font-family: var(--ff-body);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      transition: all 0.3s var(--ease);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn svg { flex-shrink: 0; transition: transform 0.25s var(--ease); }
+    .btn:hover svg { transform: translateX(3px); }
+
+    .btn-primary {
+      background: var(--forest);
+      color: var(--cream);
+    }
+    .btn-primary:hover {
+      background: var(--forest-mid);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(28,46,38,0.28);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--forest);
+      border: 1.5px solid var(--forest);
+    }
+    .btn-outline:hover {
+      background: var(--forest);
+      color: var(--cream);
+      transform: translateY(-1px);
+    }
+    .btn-ghost-light {
+      background: transparent;
+      color: rgba(245,237,224,0.68);
+      border: 1px solid rgba(245,237,224,0.22);
+    }
+    .btn-ghost-light:hover {
+      border-color: rgba(245,237,224,0.5);
+      color: var(--cream);
+      background: rgba(245,237,224,0.06);
+    }
+    .btn-whatsapp { background: #25D366; color: #fff; }
+    .btn-whatsapp:hover {
+      background: #1fbd5a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+
+    /* ─── NAV ─── */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 200;
+      padding: 1.4rem var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.35s ease, backdrop-filter 0.35s ease, box-shadow 0.35s ease;
+    }
+    .nav.scrolled {
+      background: rgba(253,250,245,0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-brand { line-height: 1.15; }
+    .nav-name  { font-family: var(--ff-display); font-size: 1.2rem; font-weight: 500; color: var(--forest); }
+    .nav-title { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-3); font-weight: 300; }
+    .nav-links { display: flex; align-items: center; gap: 2.25rem; list-style: none; }
+    .nav-links a { font-size: 0.76rem; font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-2); transition: color 0.2s ease; }
+    .nav-links a:hover { color: var(--forest); }
+    .nav-links a.btn-primary { color: var(--cream); }
+    .nav-links a.btn-primary:hover { color: var(--cream); }
+    .nav-toggle { display: none; padding: 0.25rem; color: var(--forest); }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 54fr 46fr;
+      align-items: center;
+      gap: 2rem;
+      padding-top: 5rem;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+      max-width: var(--max);
+      margin: 0 auto;
+      position: relative;
+    }
+    .hero-content { position: relative; z-index: 1; padding: 4rem 0; }
+
+    .hero-h1 {
+      font-family: var(--ff-display);
+      font-size: clamp(3.75rem, 7.5vw, 6.5rem);
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      color: var(--forest);
+      margin-bottom: 1.5rem;
+    }
+    .hero-h1 em { font-style: italic; font-weight: 300; color: var(--terracotta); }
+
+    .hero-sub {
+      font-family: var(--ff-display);
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-2);
+      line-height: 1.55;
+      max-width: 420px;
+      margin-bottom: 1.75rem;
+    }
+    .hero-body {
+      font-size: 0.93rem;
+      line-height: 1.82;
+      color: var(--text-2);
+      max-width: 390px;
+      margin-bottom: 2.75rem;
+    }
+
+    .hero-visual {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-frame { position: relative; width: 100%; max-width: 420px; }
+
+    .hero-photo-shape {
+      width: 100%;
+      aspect-ratio: 5/7;
+      border-radius: 52% 48% 55% 45% / 42% 38% 62% 58%;
+      overflow: hidden;
+      background: linear-gradient(145deg, var(--sage-pale) 0%, var(--terracotta-pale) 55%, var(--gold-pale) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+    .hero-photo-shape img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+
+    .hero-ring {
+      position: absolute;
+      inset: -8%;
+      border-radius: 50% 45% 55% 48% / 48% 52% 45% 55%;
+      border: 1px dashed rgba(168,82,50,0.2);
+      animation: ring-spin 45s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes ring-spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .hero-accent-blob {
+      position: absolute;
+      bottom: -12%;
+      right: -12%;
+      width: 55%;
+      height: 55%;
+      background: radial-gradient(ellipse, var(--gold-pale) 0%, transparent 70%);
+      border-radius: 50%;
+      z-index: -1;
+      filter: blur(20px);
+      pointer-events: none;
+    }
+
+    .hero-gold-dot {
+      position: absolute;
+      top: 16%;
+      right: -4%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+    .hero-gold-dot::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 1px solid rgba(184,145,45,0.28);
+    }
+
+    .cred-badge {
+      position: absolute;
+      bottom: 6%;
+      left: -10%;
+      background: rgba(253,250,245,0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      padding: 1.25rem 1.75rem;
+      box-shadow: 0 8px 40px rgba(28,46,38,0.1);
+      min-width: 210px;
+    }
+    .badge-row { display: flex; align-items: center; gap: 0.6rem; font-size: 0.73rem; color: var(--text-2); padding: 0.2rem 0; }
+    .badge-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .d-sage       { background: var(--sage); }
+    .d-terracotta { background: var(--terracotta); }
+    .d-gold       { background: var(--gold); }
+
+    /* ─── CREDENTIALS STRIP ─── */
+    .creds-strip { background: var(--forest); padding: 3.5rem var(--gutter); }
+    .creds-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .cred-col {
+      padding: 0 2.5rem;
+      border-right: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .cred-col:first-child { padding-left: 0; }
+    .cred-col:last-child  { border-right: none; }
+    .cred-label { font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sage); font-weight: 400; }
+    .cred-value { font-family: var(--ff-display); font-size: 1.3rem; font-weight: 500; color: var(--cream); line-height: 1.15; }
+    .cred-sub   { font-size: 0.7rem; color: rgba(245,237,224,0.42); font-weight: 300; }
+
+    /* ─── CARDS ─── */
+    .cards-2col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+    .card {
+      background: var(--warm-white);
+      border-radius: 1.75rem;
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(28,46,38,0.1); border-color: var(--border-dark); }
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--forest);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--sage-pale);
+    }
+    .card h3 { font-family: var(--ff-display); font-size: 1.35rem; font-weight: 500; color: var(--forest); margin-bottom: 0.5rem; line-height: 1.2; }
+    .card p  { font-size: 0.87rem; line-height: 1.78; color: var(--text-2); }
+
+    /* ─── ENFOQUE ─── */
+    .enfoque-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .pillars { display: flex; flex-direction: column; margin-top: 3rem; }
+    .pillar {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      padding: 2.25rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .pillar:first-child { padding-top: 0; }
+    .pillar:last-child  { border-bottom: none; padding-bottom: 0; }
+    .p-num {
+      font-family: var(--ff-display);
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--terracotta);
+      line-height: 0.9;
+      flex-shrink: 0;
+      width: 2.5rem;
+      text-align: right;
+      opacity: 0.65;
+      transition: opacity 0.2s ease;
+    }
+    .pillar:hover .p-num { opacity: 1; }
+    .p-body h3 { font-family: var(--ff-display); font-size: 1.5rem; font-weight: 500; color: var(--forest); margin-bottom: 0.5rem; }
+    .p-body p  { font-size: 0.87rem; line-height: 1.82; color: var(--text-2); }
+
+    .quote-block {
+      background: var(--forest);
+      border-radius: 2.5rem;
+      padding: 3.5rem;
+      position: sticky;
+      top: 6rem;
+      overflow: hidden;
+    }
+    .quote-block::before {
+      content: '';
+      position: absolute;
+      top: -40%; right: -30%;
+      width: 80%; height: 80%;
+      background: radial-gradient(ellipse, rgba(107,158,133,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .q-mark {
+      font-family: var(--ff-display);
+      font-size: 7rem;
+      line-height: 0.4;
+      color: var(--sage);
+      opacity: 0.45;
+      margin-bottom: 1.75rem;
+      display: block;
+    }
+    .q-text {
+      font-family: var(--ff-display);
+      font-size: 1.5rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.65;
+      margin-bottom: 2.25rem;
+      position: relative;
+      z-index: 1;
+    }
+    .gold-line { display: block; width: 3rem; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); margin: 2rem 0; }
+    .q-attr { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage); position: relative; z-index: 1; }
+
+    /* ─── SOBRE MÍ ─── */
+    .sobre-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 5.5rem; align-items: center; }
+    .sobre-photo-wrap { position: relative; }
+    .sobre-photo-main {
+      width: 100%;
+      aspect-ratio: 4/5;
+      border-radius: 45% 55% 40% 60% / 38% 45% 55% 62%;
+      overflow: hidden;
+      background: linear-gradient(160deg, var(--sage-pale) 0%, var(--terracotta-pale) 65%, var(--gold-pale) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+    .sobre-photo-main img { width: 100%; height: 100%; object-fit: cover; }
+    .sobre-photo-accent {
+      position: absolute;
+      bottom: -2rem; right: -2.5rem;
+      width: 48%; height: 48%;
+      background: radial-gradient(ellipse, var(--gold-pale) 0%, transparent 70%);
+      border-radius: 50%;
+      z-index: -1;
+      filter: blur(15px);
+    }
+    .sobre-photo-ring {
+      position: absolute;
+      top: -3%; left: -3%; right: -3%; bottom: -3%;
+      border-radius: 45% 55% 40% 60% / 38% 45% 55% 62%;
+      border: 1px solid rgba(168,82,50,0.16);
+      pointer-events: none;
+    }
+    .sobre-content { display: flex; flex-direction: column; gap: 1.5rem; }
+    .pullquote { border-left: 2px solid var(--terracotta); padding-left: 1.5rem; }
+    .pullquote p { font-family: var(--ff-display); font-size: 1.25rem; font-style: italic; font-weight: 300; color: var(--forest); line-height: 1.55; }
+
+    /* ─── TESTIMONIOS ─── */
+    .testi-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-bottom: 4rem; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .testi-card {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 1.75rem;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    }
+    .testi-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(28,46,38,0.08); }
+    .testi-stars { display: flex; gap: 3px; color: var(--gold); font-size: 0.9rem; }
+    .testi-text { font-family: var(--ff-display); font-size: 1.08rem; font-style: italic; font-weight: 300; line-height: 1.72; color: var(--text-1); flex: 1; }
+    .testi-author { display: flex; align-items: center; gap: 0.875rem; }
+    .author-avi {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage-pale), var(--terracotta-pale));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ff-display);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--forest);
+      flex-shrink: 0;
+    }
+    .author-name { font-size: 0.8rem; font-weight: 500; color: var(--forest); }
+    .author-ctx  { font-size: 0.7rem; color: var(--text-3); margin-top: 0.1rem; }
+
+    /* ─── EL ESPACIO ─── */
+    .espacio-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 5rem; align-items: center; }
+    .espacio-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .foto-slot {
+      border-radius: 1.25rem;
+      background: linear-gradient(135deg, var(--sage-pale), var(--gold-pale));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      overflow: hidden;
+    }
+    .foto-slot img { width: 100%; height: 100%; object-fit: cover; }
+    .foto-slot.main { grid-column: 1/-1; aspect-ratio: 16/8; }
+    .foto-slot.sm   { aspect-ratio: 4/3; }
+    .espacio-right { display: flex; flex-direction: column; gap: 2rem; }
+    .primera-box { background: var(--cream); border-radius: 1.5rem; padding: 2rem 2.25rem; }
+    .primera-box h4 { font-family: var(--ff-display); font-size: 1.2rem; font-weight: 500; color: var(--forest); margin-bottom: 1.25rem; }
+    .steps { display: flex; flex-direction: column; gap: 0.875rem; }
+    .step { display: flex; gap: 0.875rem; align-items: flex-start; }
+    .step-n {
+      width: 28px; height: 28px;
+      background: var(--forest);
+      color: var(--cream);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      flex-shrink: 0;
+      margin-top: 0.08rem;
+    }
+    .step span { font-size: 0.85rem; line-height: 1.7; color: var(--text-2); }
+
+    /* ─── FAQ ─── */
+    .faq-center  { text-align: center; margin-bottom: 3.5rem; }
+    .faq-center .eyebrow { justify-content: center; }
+    .faq-center .eyebrow::before { display: none; }
+    .faq-wrap  { max-width: 800px; margin: 0 auto; }
+    .faq-item  { border-bottom: 1px solid var(--border); }
+    .faq-btn {
+      width: 100%;
+      padding: 1.75rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      text-align: left;
+    }
+    .faq-q { font-family: var(--ff-display); font-size: 1.15rem; font-weight: 400; color: var(--forest); }
+    .faq-icon {
+      width: 28px; height: 28px;
+      border: 1.5px solid var(--border-dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--text-2);
+      transition: transform 0.35s var(--ease), background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--forest); border-color: var(--forest); color: var(--cream); }
+    .faq-body { display: grid; grid-template-rows: 0fr; overflow: hidden; transition: grid-template-rows 0.4s var(--ease); }
+    .faq-body > * { min-height: 0; }
+    .faq-item.open .faq-body { grid-template-rows: 1fr; }
+    .faq-a { font-size: 0.88rem; line-height: 1.82; color: var(--text-2); padding-bottom: 1.75rem; padding-right: 3rem; }
+
+    /* ─── CONTACTO ─── */
+    .contacto-inner { position: relative; }
+    .c-blob {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .c-blob-1 { top: -50%; left: -20%; width: 70vw; height: 70vw; background: radial-gradient(ellipse, rgba(107,158,133,0.12) 0%, transparent 65%); }
+    .c-blob-2 { bottom: -50%; right: -10%; width: 50vw; height: 50vw; background: radial-gradient(ellipse, rgba(184,145,45,0.08) 0%, transparent 65%); }
+    .contacto-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5rem; align-items: center; position: relative; z-index: 1; }
+    .contacto-ctas { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+    .contacto-note { font-size: 0.7rem; color: rgba(245,237,224,0.35); letter-spacing: 0.06em; margin-top: 0.25rem; }
+
+    /* ─── FOOTER ─── */
+    footer { background: #141D17; padding: 3rem var(--gutter); }
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .footer-nav { display: flex; gap: 1.75rem; list-style: none; }
+    .footer-nav a { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,237,224,0.33); transition: color 0.2s ease; }
+    .footer-nav a:hover { color: rgba(245,237,224,0.72); }
+    .footer-legal { font-size: 0.67rem; color: rgba(245,237,224,0.22); text-align: right; line-height: 1.65; }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal { transition: opacity 0.7s ease, transform 0.7s ease; }
+    .js-loaded .reveal { opacity: 0; transform: translateY(28px); }
+    .js-loaded .reveal.in { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.1s; }
+    .d2 { transition-delay: 0.2s; }
+    .d3 { transition-delay: 0.3s; }
+    .d4 { transition-delay: 0.4s; }
+    @media (prefers-reduced-motion: reduce) {
+      .js-loaded .reveal { opacity: 1; transform: none; transition: none; }
+      .grain, .blob { animation: none; }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      #hero { grid-template-columns: 1fr; padding-top: 6rem; padding-bottom: 3rem; }
+      .hero-visual { max-width: 380px; margin: 0 auto; }
+      .cred-badge { left: 0; }
+      .enfoque-grid, .sobre-grid, .espacio-grid, .contacto-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .creds-inner { grid-template-columns: 1fr; }
+      .cred-col { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 1.5rem 0; }
+      .cred-col:last-child { border-bottom: none; }
+      .cards-2col { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .testi-header { flex-direction: column; }
+      .quote-block { position: static; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(253,250,245,0.97);
+        backdrop-filter: blur(20px);
+        padding: 1.5rem var(--gutter);
+        border-bottom: 1px solid var(--border);
+        gap: 1.25rem;
+        align-items: flex-start;
+      }
+      .nav-toggle { display: flex; }
+      .espacio-fotos { grid-template-columns: 1fr; }
+      .foto-slot.sm:last-child { display: none; }
+      .section { padding: 5rem var(--gutter); }
+      body { cursor: auto; }
+      .cursor-dot, .cursor-ring { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Cursor -->
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot"  id="cursorDot"></div>
+
+  <!-- Grain -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Background blobs -->
+  <div class="hero-blobs" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- ══ NAV ══ -->
+  <nav class="nav" id="nav">
+    <div class="nav-brand">
+      <div class="nav-name">Javiera Vásquez</div>
+      <div class="nav-title">Psicóloga Clínica</div>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#enfoque">Enfoque</a></li>
+      <li><a href="#para-ti">¿Para quién?</a></li>
+      <li><a href="#faq">Preguntas</a></li>
+      <li>
+        <a href="#contacto" class="btn btn-primary" style="padding:0.6rem 1.5rem;font-size:0.75rem;">
+          Agendar sesión
+        </a>
+      </li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+      <svg width="22" height="16" viewBox="0 0 22 16" fill="none">
+        <path d="M1 1h20M1 8h20M1 15h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <div class="hero-wrap">
+  <section id="hero">
+    <div class="hero-content">
+      <h1 class="hero-h1">
+        Un espacio<br />para <em>ir a fondo.</em>
+      </h1>
+      <p class="hero-sub">
+        Con tu historia, tus patrones<br />y tu forma de estar en el mundo.
+      </p>
+      <p class="hero-body">
+        Para quienes quieren entender qué les pasa de verdad,
+        no solo manejar los síntomas. Un trabajo profundo,
+        a tu ritmo, con sentido.
+      </p>
+      <a href="#contacto" class="btn btn-primary">
+        Agenda una primera conversación
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-frame">
+        <div class="hero-ring" aria-hidden="true"></div>
+        <div class="hero-accent-blob" aria-hidden="true"></div>
+        <div class="hero-gold-dot" aria-hidden="true"></div>
+        <div class="hero-photo-shape">
+          <img src="foto.jpg" alt="Javiera Vásquez">
+        </div>
+        <div class="cred-badge">
+          <div class="badge-row"><span class="badge-dot d-sage"></span>Psicóloga Clínica</div>
+          <div class="badge-row"><span class="badge-dot d-terracotta"></span>Univ. Gabriela Mistral</div>
+          <div class="badge-row"><span class="badge-dot d-gold"></span>Enfoque Integrativo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div><!-- /.hero-wrap -->
+
+  <!-- ══ CREDENTIALS STRIP ══ -->
+  <div class="creds-strip">
+    <div class="creds-inner">
+      <div class="cred-col reveal">
+        <span class="cred-label">Especialidad</span>
+        <span class="cred-value">Psicología Clínica</span>
+        <span class="cred-sub">Práctica individual · Adultos</span>
+      </div>
+      <div class="cred-col reveal d1">
+        <span class="cred-label">Formación</span>
+        <span class="cred-value">Univ. Gabriela Mistral</span>
+        <span class="cred-sub">+ Postgrados [completar]</span>
+      </div>
+      <div class="cred-col reveal d2">
+        <span class="cred-label">Enfoque</span>
+        <span class="cred-value">Integrativo</span>
+        <span class="cred-sub">Psicodinámico · Neuropsicología · Arte</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PARA TI SI ══ -->
+  <section id="para-ti" class="section bg-cream">
+    <div class="wrap section-max">
+      <div style="margin-bottom:4rem;" class="reveal">
+        <h2 class="display display-lg">¿Esto es <em>para ti?</em></h2>
+        <p style="font-size:1rem;line-height:1.8;color:var(--text-2);max-width:520px;margin-top:0.75rem;">
+          Este trabajo es para personas que ya no se conforman con respuestas superficiales.
+        </p>
+      </div>
+      <div class="cards-2col">
+        <div class="card reveal d1">
+          <div class="card-icon">
+            <svg width="22" height="22" fill="none" viewBox="0 0 22 22">
+              <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M11 6v5l3 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Sientes que algo no encaja</h3>
+            <p>Te va bien "en papel", pero hay algo que no termina de funcionar. Una sensación de que falta algo, o de que te boicoteas sin entender por qué.</p>
+          </div>
+        </div>
+        <div class="card reveal d2">
+          <div class="card-icon">
+            <svg width="22" height="22" fill="none" viewBox="0 0 22 22">
+              <path d="M11 3C6.6 3 3 6.6 3 11s3.6 8 8 8 8-3.6 8-8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M15 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Ya probaste terapia antes</h3>
+            <p>Viviste sesiones que se sintieron interminables o superficiales. Hablabas mucho pero nada se movía en ti. Buscas algo distinto.</p>
+          </div>
+        </div>
+        <div class="card reveal d3">
+          <div class="card-icon">
+            <svg width="22" height="22" fill="none" viewBox="0 0 22 22">
+              <circle cx="11" cy="8" r="3.5" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M5 19c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Quieres entenderte de verdad</h3>
+            <p>No solo manejar el estrés. Quieres comprender los patrones que se repiten en tu vida y en tus relaciones, y saber de dónde vienen.</p>
+          </div>
+        </div>
+        <div class="card reveal d4">
+          <div class="card-icon">
+            <svg width="22" height="22" fill="none" viewBox="0 0 22 22">
+              <path d="M11 3l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6l2-6z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Estás listo para ir más profundo</h3>
+            <p>Algo en ti ya sabe que la respuesta no está en otro consejo más. Estás dispuesto a mirar con honestidad lo que ha sido difícil de mirar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ENFOQUE ══ -->
+  <section id="enfoque" class="section">
+    <div class="wrap">
+      <div class="enfoque-grid">
+        <div>
+          <div class="reveal">
+            <h2 class="display display-lg">Un enfoque que<br /><em>integra tres lentes</em></h2>
+          </div>
+          <div class="pillars">
+            <div class="pillar reveal d1">
+              <div class="p-body">
+                <h3>Psicología Psicodinámica</h3>
+                <p>Trabajamos con lo que hay debajo: los patrones relacionales formados en tu historia que siguen gobernando tu vida hoy, muchas veces sin que lo notes.</p>
+              </div>
+            </div>
+            <div class="pillar reveal d2">
+              <div class="p-body">
+                <h3>Neuropsicología</h3>
+                <p>Entender cómo funciona tu cerebro cambia la relación contigo mismo. Incorporamos evidencia sobre cómo se forman y transforman los patrones.</p>
+              </div>
+            </div>
+            <div class="pillar reveal d3">
+              <div class="p-body">
+                <h3>Arte como herramienta</h3>
+                <p>A veces las palabras no alcanzan. El arte abre acceso a lo que el lenguaje racional cierra. No se trata de hacer arte, sino de usarlo como puerta.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="quote-block reveal d2">
+            <span class="q-mark" aria-hidden="true">"</span>
+            <p class="q-text">
+              No se trata de dejar de ser quien eres. Se trata de dejar de estar en el sin sentido.
+            </p>
+            <span class="gold-line"></span>
+            <span class="q-attr">Javiera Vásquez · Psicóloga Clínica</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SOBRE MÍ ══ -->
+  <section id="sobre-mi" class="section bg-cream">
+    <div class="wrap">
+      <div class="sobre-grid">
+        <div class="sobre-photo-wrap reveal">
+          <div class="sobre-photo-ring" aria-hidden="true"></div>
+          <div class="sobre-photo-main"><img src="foto.jpg" alt="Javiera Vásquez"></div>
+          <div class="sobre-photo-accent" aria-hidden="true"></div>
+        </div>
+        <div class="sobre-content reveal d2">
+          <div>
+            <h2 class="display display-lg">Javiera<br /><em>Vásquez</em></h2>
+          </div>
+          <p style="font-size:0.93rem;line-height:1.85;color:var(--text-2);">
+            Soy psicóloga clínica titulada de la Universidad Gabriela Mistral, con formación especializada en psicología psicodinámica, neuropsicología y el uso del arte como herramienta terapéutica.
+          </p>
+          <div class="pullquote">
+            <p>Creo en la terapia como un espacio donde puedes ser honesta contigo misma, sin apuro y sin juicio.</p>
+          </div>
+          <p style="font-size:0.93rem;line-height:1.85;color:var(--text-2);">
+            Mi trabajo va más allá del manejo de síntomas. Me interesa acompañar a las personas a comprender los patrones que las sostienen y los que las limitan, desde un lugar profundo y humano.
+          </p>
+          <div>
+            <a href="#contacto" class="btn btn-outline">
+              Agenda una conversación
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TESTIMONIOS ══ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="testi-header reveal">
+        <div>
+          <h2 class="display display-lg">Experiencias<br /><em>reales</em></h2>
+        </div>
+        <p style="font-size:0.88rem;line-height:1.8;color:var(--text-2);max-width:320px;">
+          Testimonios con consentimiento explícito, anonimizados según el código de ética profesional.
+        </p>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card reveal d1">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">
+            "Había ido a terapia antes y siempre sentí que hablaba mucho sin que nada cambiara. Con Javiera fue distinto desde la primera sesión. Hay una profundidad en su forma de escuchar que no había encontrado antes."
+          </p>
+          <div class="testi-author">
+            <div class="author-avi">C.M.</div>
+            <div>
+              <div class="author-name">C.M.</div>
+              <div class="author-ctx">Adulta joven · autoconocimiento</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal d2">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">
+            "Estaba en un momento de mucha confusión y estancamiento. Lo que más valoro es que no recibí respuestas fáciles, sino las preguntas correctas. Eso cambió algo en mí de manera genuina."
+          </p>
+          <div class="testi-author">
+            <div class="author-avi">R.F.</div>
+            <div>
+              <div class="author-name">R.F.</div>
+              <div class="author-ctx">Transición laboral y personal</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal d3">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">
+            "Lo que me sorprendió fue cómo Javiera integra distintas herramientas. A veces trabajamos algo más racional, a veces más creativo. Esa flexibilidad hizo que el proceso se sintiera realmente mío."
+          </p>
+          <div class="testi-author">
+            <div class="author-avi">A.V.</div>
+            <div>
+              <div class="author-name">A.V.</div>
+              <div class="author-ctx">Proceso de duelo y reconstrucción</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ EL ESPACIO ══ -->
+  <section class="section bg-cream">
+    <div class="wrap">
+      <div class="espacio-grid">
+        <div class="espacio-fotos reveal">
+          <div class="foto-slot main">Sala de consulta</div>
+          <div class="foto-slot sm">Detalle espacio</div>
+          <div class="foto-slot sm">Ambiente</div>
+        </div>
+        <div class="espacio-right reveal d2">
+          <div>
+            <h2 class="display display-lg">Saber qué<br /><em>esperar</em></h2>
+            <p style="font-size:0.93rem;line-height:1.82;color:var(--text-2);margin-top:0.75rem;">
+              Un espacio de confidencialidad total, sin juicio y sin apuro. Tu ritmo es el ritmo del proceso.
+            </p>
+          </div>
+          <div class="primera-box">
+            <h4>¿Cómo es la primera sesión?</h4>
+            <div class="steps">
+              <div class="step"><span class="step-n">1</span><span>Me cuentas qué te trae y qué esperas del proceso, sin estructura rígida.</span></div>
+              <div class="step"><span class="step-n">2</span><span>Exploramos tu historia y contexto actual a un nivel general.</span></div>
+              <div class="step"><span class="step-n">3</span><span>Vemos si hay fit: si este espacio es para ti.</span></div>
+              <div class="step"><span class="step-n">4</span><span>Si seguimos, diseñamos juntos la frecuencia y encuadre del proceso.</span></div>
+            </div>
+          </div>
+          <div>
+            <a href="#contacto" class="btn btn-primary">
+              Agenda tu primera sesión
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FAQ ══ -->
+  <section id="faq" class="section">
+    <div class="wrap">
+      <div class="faq-center reveal">
+        <h2 class="display display-lg">Lo que <em>suelen preguntar</em></h2>
+      </div>
+      <div class="faq-wrap reveal d1">
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span class="faq-q">¿Haces sesiones online?</span>
+            <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          </button>
+          <div class="faq-body"><p class="faq-a">Sí. Trabajo tanto en formato presencial (Santiago) como online. Muchos procesos se desarrollan completamente en formato digital, con la misma profundidad y encuadre que el presencial.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span class="faq-q">¿Con qué frecuencia son las sesiones?</span>
+            <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          </button>
+          <div class="faq-body"><p class="faq-a">Generalmente semanales. En algunos momentos del proceso podemos ajustar la frecuencia según lo que esté ocurriendo. Lo conversamos en la primera sesión.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span class="faq-q">¿Cuánto tiempo dura un proceso?</span>
+            <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          </button>
+          <div class="faq-body"><p class="faq-a">Depende de cada persona. No existen procesos de 6 sesiones con resultado garantizado. El trabajo psicodinámico es de mediano a largo plazo, y lo que dura es lo que necesita durar.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span class="faq-q">¿Cuánto cobras por sesión?</span>
+            <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          </button>
+          <div class="faq-body"><p class="faq-a">El valor por sesión lo conversamos directamente. Escríbeme y te cuento. Prefiero que la primera conversación sea sobre si este proceso tiene sentido para ti, no sobre el precio.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span class="faq-q">¿Cómo sé si este enfoque es para mí?</span>
+            <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          </button>
+          <div class="faq-body"><p class="faq-a">Si algo en esta página resonó, probablemente sí. La mejor forma de saberlo es en la primera sesión, que funciona como espacio para conocernos y ver si hay fit. Si no lo hay, te lo digo honestamente.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONTACTO ══ -->
+  <section id="contacto" class="section bg-forest" style="overflow:hidden;">
+    <div class="wrap contacto-inner">
+      <div class="c-blob c-blob-1" aria-hidden="true"></div>
+      <div class="c-blob c-blob-2" aria-hidden="true"></div>
+      <div class="contacto-grid">
+        <div class="reveal">
+          <h2 class="display display-lg light" style="margin-bottom:1rem;">
+            ¿Lista para<br /><em>dar el paso?</em>
+          </h2>
+          <p style="font-size:0.95rem;line-height:1.82;color:rgba(245,237,224,0.6);max-width:420px;">
+            Escríbeme por WhatsApp o email. Respondo en 24 horas hábiles. La primera conversación es sin costo — es para ver si tiene sentido trabajar juntas.
+          </p>
+        </div>
+        <div class="contacto-ctas reveal d2">
+          <a href="https://wa.me/56912345678?text=Hola%20Javiera%2C%20quiero%20agendar%20una%20primera%20conversaci%C3%B3n." class="btn btn-whatsapp">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path fill="#25D366" d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.37 5.07L2 22l5.07-1.35A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/>
+              <path fill="white" d="M16.9 15.1c-.26-.13-1.53-.75-1.77-.84-.23-.09-.4-.13-.57.13-.17.26-.65.84-.8 1.01-.15.17-.3.2-.56.07-.26-.13-1.1-.4-2.1-1.28-.77-.69-1.3-1.54-1.45-1.8-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.46.13-.16.17-.26.26-.44.09-.17.04-.33-.02-.46-.07-.13-.57-1.38-.79-1.88-.2-.5-.42-.43-.57-.44l-.49-.01c-.17 0-.44.06-.67.3-.23.24-.87.86-.87 2.1 0 1.24.89 2.44 1.01 2.61.13.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.22-.17-.48-.3z"/>
+            </svg>
+            Escribir por WhatsApp
+          </a>
+          <a href="mailto:javiera@[completar].cl" class="btn btn-ghost-light">
+            <svg width="17" height="17" viewBox="0 0 17 17" fill="none">
+              <rect x="1.5" y="3.5" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M1.5 5.5l7 5 7-5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Enviar un email
+          </a>
+          <span class="contacto-note">Respuesta en 24 horas hábiles · Confidencialidad garantizada</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div style="font-family:var(--ff-display);font-size:1rem;color:rgba(245,237,224,0.7);">Javiera Vásquez</div>
+        <div style="font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(245,237,224,0.3);font-weight:300;">Psicóloga Clínica · Santiago</div>
+      </div>
+      <ul class="footer-nav">
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#enfoque">Enfoque</a></li>
+        <li><a href="#para-ti">¿Para quién?</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <div class="footer-legal">
+        <div>Nº Registro: [completar] · Colegio de Psicólogos de Chile</div>
+        <div>© 2026 Javiera Vásquez · Todos los derechos reservados</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Page load
+    window.addEventListener('load', () => document.body.classList.add('loaded'));
+
+    // Custom cursor
+    const dot  = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+
+    (function moveCursor() {
+      dot.style.left  = mx + 'px';
+      dot.style.top   = my + 'px';
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top  = ry + 'px';
+      requestAnimationFrame(moveCursor);
+    })();
+
+    document.querySelectorAll('a, button, .card, .testi-card').forEach(el => {
+      el.addEventListener('mouseenter', () => { dot.classList.add('hovered'); ring.classList.add('hovered'); });
+      el.addEventListener('mouseleave', () => { dot.classList.remove('hovered'); ring.classList.remove('hovered'); });
+    });
+
+    // Nav scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24), { passive: true });
+
+    // Mobile menu
+    const toggle = document.getElementById('navToggle');
+    const links  = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => links.classList.toggle('open'));
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+    // Scroll reveal — JS gates animation so content is visible by default (SSR/crawlers/no-JS)
+    document.body.classList.add('js-loaded');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // FAQ accordion
+    function toggleFaq(btn) {
+      const item   = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    // Parallax blobs on scroll
+    window.addEventListener('scroll', () => {
+      const y = scrollY;
+      document.querySelector('.blob-1').style.transform = `translate(0, ${y * 0.06}px)`;
+      document.querySelector('.blob-2').style.transform = `translate(0, ${-y * 0.04}px)`;
+      document.querySelector('.blob-3').style.transform = `translate(0, ${y * 0.03}px)`;
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
