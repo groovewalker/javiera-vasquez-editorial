@@ -147,7 +147,7 @@
     .hero-wrap .hero-h1 { color: var(--cream); }
     .hero-wrap .hero-h1 em { color: var(--sage-pale); }
     .hero-wrap .hero-sub { color: var(--sage-pale); }
-    .hero-wrap .hero-body { color: rgba(192,216,202,0.72); }
+    .hero-wrap .hero-body { color: var(--sage-pale); }
     .hero-wrap .btn-primary { background: var(--terracotta); }
     .hero-wrap .btn-primary:hover { background: var(--terracotta-mid); box-shadow: 0 10px 30px rgba(168,82,50,0.35); }
     #nav:not(.scrolled) .nav-links a:not(.btn-primary) { color: var(--cream); }
@@ -183,6 +183,7 @@
       line-height: 1.03;
       letter-spacing: -0.015em;
       color: var(--forest);
+      text-wrap: balance;
     }
     .display em { font-style: italic; font-weight: 300; color: var(--terracotta); }
     .display.light     { color: var(--cream); }
@@ -271,7 +272,7 @@
     .nav-links a:hover { color: var(--forest); }
     .nav-links a.btn-primary { color: var(--cream); }
     .nav-links a.btn-primary:hover { color: var(--cream); }
-    .nav-toggle { display: none; padding: 0.25rem; color: var(--forest); }
+    .nav-toggle { display: none; padding: 0.75rem; min-width: 44px; min-height: 44px; color: var(--forest); align-items: center; justify-content: center; }
 
     /* ─── HERO ─── */
     #hero {
@@ -297,6 +298,7 @@
       letter-spacing: -0.02em;
       color: var(--forest);
       margin-bottom: 1.5rem;
+      text-wrap: balance;
     }
     .hero-h1 em { font-style: italic; font-weight: 300; color: var(--terracotta); }
 
@@ -391,7 +393,7 @@
       position: absolute;
       bottom: 6%;
       left: -10%;
-      background: rgba(253,250,245,0.94);
+      background: color-mix(in srgb, var(--warm-white) 94%, transparent);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
@@ -704,6 +706,10 @@
       .js-loaded .reveal { opacity: 1; transform: none; transition: none; }
       .grain, .blob { animation: none; }
     }
+    @media (max-width: 768px) {
+      .blob { filter: blur(40px); animation: none; }
+      .grain { animation: none; }
+    }
 
     /* ─── RESPONSIVE ─── */
     @media (max-width: 1024px) {
@@ -728,7 +734,7 @@
         top: 100%;
         left: 0;
         right: 0;
-        background: rgba(253,250,245,0.97);
+        background: color-mix(in srgb, var(--warm-white) 97%, transparent);
         backdrop-filter: blur(20px);
         padding: 1.5rem var(--gutter);
         border-bottom: 1px solid var(--border);
@@ -957,7 +963,7 @@
       <div class="sobre-grid">
         <div class="sobre-photo-wrap reveal">
           <div class="sobre-photo-ring" aria-hidden="true"></div>
-          <div class="sobre-photo-main"><img src="foto.jpg" alt="Javiera Vásquez"></div>
+          <div class="sobre-photo-main"><img src="foto.jpg" alt="Javiera Vásquez" loading="lazy"></div>
           <div class="sobre-photo-accent" aria-hidden="true"></div>
         </div>
         <div class="sobre-content reveal d2">
@@ -1087,35 +1093,35 @@
       </div>
       <div class="faq-wrap reveal d1">
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
             <span class="faq-q">¿Haces sesiones online?</span>
             <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
           </button>
           <div class="faq-body"><p class="faq-a">Sí. Trabajo tanto en formato presencial (Santiago) como online. Muchos procesos se desarrollan completamente en formato digital, con la misma profundidad y encuadre que el presencial.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
             <span class="faq-q">¿Con qué frecuencia son las sesiones?</span>
             <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
           </button>
           <div class="faq-body"><p class="faq-a">Generalmente semanales. En algunos momentos del proceso podemos ajustar la frecuencia según lo que esté ocurriendo. Lo conversamos en la primera sesión.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
             <span class="faq-q">¿Cuánto tiempo dura un proceso?</span>
             <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
           </button>
           <div class="faq-body"><p class="faq-a">Depende de cada persona. No existen procesos de 6 sesiones con resultado garantizado. El trabajo psicodinámico es de mediano a largo plazo, y lo que dura es lo que necesita durar.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
             <span class="faq-q">¿Cuánto cobras por sesión?</span>
             <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
           </button>
           <div class="faq-body"><p class="faq-a">El valor por sesión lo conversamos directamente. Escríbeme y te cuento. Prefiero que la primera conversación sea sobre si este proceso tiene sentido para ti, no sobre el precio.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
             <span class="faq-q">¿Cómo sé si este enfoque es para mí?</span>
             <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
           </button>
@@ -1135,7 +1141,7 @@
           <h2 class="display display-lg light" style="margin-bottom:1rem;">
             ¿Lista para<br /><em>dar el paso?</em>
           </h2>
-          <p style="font-size:0.95rem;line-height:1.82;color:rgba(245,237,224,0.6);max-width:420px;">
+          <p style="font-size:0.95rem;line-height:1.82;color:color-mix(in srgb, var(--cream) 60%, transparent);max-width:420px;">
             Escríbeme por WhatsApp o email. Respondo en 24 horas hábiles. La primera conversación es sin costo — es para ver si tiene sentido trabajar juntas.
           </p>
         </div>
@@ -1227,8 +1233,14 @@
     function toggleFaq(btn) {
       const item   = btn.closest('.faq-item');
       const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
-      if (!isOpen) item.classList.add('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-btn').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
     }
 
     // Parallax blobs on scroll
